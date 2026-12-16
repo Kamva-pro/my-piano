@@ -61,6 +61,23 @@
       display: flex;
     }
 
+    /* Tall screens scroll instead of pushing their top (and the Back button) off-screen */
+    #screen-sim {
+      justify-content: safe center;
+      overflow-y: auto;
+      padding-top: 64px;
+    }
+
+    /* Always-visible way out of a song, pinned to the corner */
+    .back-btn.pinned {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      font-size: 14px;
+      padding: 10px 18px;
+    }
+
     h1 {
       font-size: 28px;
       margin: 0;
@@ -1224,7 +1241,7 @@
 
   <!-- SIMULATION SCREEN -->
   <div id="screen-sim" class="screen">
-    <button class="back-btn" id="simBackBtn" style="align-self:flex-start; margin-left: 16px; margin-top: 4px;">&larr; Back</button>
+    <button class="back-btn pinned" id="simBackBtn" title="Back to songs (Esc)">&larr; Songs</button>
 
     <h1 style="font-size:22px; margin-bottom: 0;">&#127929; Simulation Mode</h1>
     <p class="sub" style="margin-top: 0;">Watch the piano play &mdash; then try it yourself in Tutorial mode!</p>
@@ -1282,7 +1299,7 @@
     <div id="ui-layer">
 
       <div class="top-bar" id="top-bar">
-        <button class="back-btn" id="btnBack">← Back</button>
+        <button class="back-btn" id="btnBack" title="Back to songs (Esc)">← Songs</button>
 
         <!-- Tutorial Controls Panel -->
         <div id="tutorial-controls" class="panel-box" style="display: none;">
@@ -2395,6 +2412,71 @@
             { name: 'Verse', notes: 'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2' },
             { name: 'Middle', notes: 'G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2' },
             { name: 'Ending', notes: 'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2' }
+          ]
+        },
+        {
+          id: 'jinglebells', title: 'Jingle Bells', artist: 'James Lord Pierpont', bpm: 120,
+          tags: 'christmas xmas holiday festive beginner kids', sections: [
+            { name: 'Chorus', notes: 'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2' },
+            { name: 'Chorus (Ending)', notes: 'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4' }
+          ]
+        },
+        {
+          id: 'wewishyou', title: 'We Wish You a Merry Christmas', artist: 'Traditional', bpm: 120,
+          tags: 'christmas xmas holiday festive carol beginner', sections: [
+            { name: 'Verse', times: 2, notes: 'G4 C5 C5:.5 D5:.5 C5:.5 B4:.5 A4 A4 A4 D5 D5:.5 E5:.5 D5:.5 C5:.5 B4 G4 G4 E5 E5:.5 F5:.5 E5:.5 D5:.5 C5 A4 G4:.5 G4:.5 A4 D5 B4 C5:2' }
+          ]
+        },
+        {
+          id: 'silentnight', title: 'Silent Night', artist: 'Franz Gruber', bpm: 84,
+          tags: 'christmas xmas holiday carol hymn lullaby', sections: [
+            { name: 'Silent night, holy night', notes: 'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3' },
+            { name: 'Round yon virgin', notes: 'A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3' },
+            { name: 'Sleep in heavenly peace', notes: 'D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:6' }
+          ]
+        },
+        {
+          id: 'amazinggrace', title: 'Amazing Grace', artist: 'John Newton', bpm: 80,
+          tags: 'hymn gospel church spiritual classic', sections: [
+            { name: 'Amazing grace, how sweet the sound', notes: 'D4 G4:2 B4:.5 G4:.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:.5 G4:.5 B4:2 A4 D5:5' },
+            { name: 'I once was lost', notes: 'B4 D5:2 B4:.5 G4:.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:.5 G4:.5 B4:2 A4 G4:3' }
+          ]
+        },
+        {
+          id: 'minuetg', title: 'Minuet in G', artist: 'Petzold (Bach Notebook)', bpm: 110, tags: 'classical baroque bach beginner', sections: [
+            { name: 'Phrase 1', notes: 'D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 F#4 G4:.5 A4:.5 B4:.5 G4:.5 A4:3' },
+            { name: 'Phrase 2', notes: 'D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 A4 B4:.5 A4:.5 G4:.5 F#4:.5 G4:3' }
+          ]
+        },
+        {
+          id: 'beethoven5', title: 'Symphony No. 5 (Opening)', artist: 'Beethoven', bpm: 108, tags: 'classical famous dramatic', sections: [
+            // da-da-da-DUM, in octaves: you press the top note, the lower octave sounds with it
+            { name: 'Fate Motif', times: 2, notes: 'R:.5 G3+G4:.5 G3+G4:.5 G3+G4:.5 D#3+D#4:3 R:.5 F3+F4:.5 F3+F4:.5 F3+F4:.5 D3+D4:4' }
+          ]
+        },
+        {
+          id: 'marylamb', title: 'Mary Had a Little Lamb', artist: 'Traditional', bpm: 110, tags: 'beginner kids nursery', sections: [
+            { name: 'Song', notes: 'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4' }
+          ]
+        },
+        {
+          id: 'rowyourboat', title: 'Row, Row, Row Your Boat', artist: 'Traditional', bpm: 100, tags: 'beginner kids nursery round', sections: [
+            { name: 'Song', notes: 'C4:1.5 C4:1.5 C4 D4:.5 E4:1.5 E4 D4:.5 E4 F4:.5 G4:3 C5:.5 C5:.5 C5:.5 G4:.5 G4:.5 G4:.5 E4:.5 E4:.5 E4:.5 C4:.5 C4:.5 C4:.5 G4 F4:.5 E4 D4:.5 C4:3' }
+          ]
+        },
+        {
+          id: 'sevennation', title: 'Seven Nation Army', artist: 'The White Stripes', bpm: 124, tags: 'rock riff stadium chant', sections: [
+            { name: 'Main Riff', times: 4, notes: 'E4:1.5 E4:.5 G4:.75 E4:.75 D4:.5 C4:2 B3:2' }
+          ]
+        },
+        {
+          id: 'smokeonthewater', title: 'Smoke on the Water', artist: 'Deep Purple', bpm: 112, tags: 'rock riff classic guitar', sections: [
+            { name: 'Main Riff', times: 4, notes: 'G4 A#4 C5:1.5 G4 A#4 C#5:.5 C5:2 G4 A#4 C5:1.5 A#4 G4:3.5' }
+          ]
+        },
+        {
+          id: 'imperialmarch', title: 'The Imperial March', artist: 'John Williams', bpm: 104, tags: 'movie film theme star wars villain march', sections: [
+            { name: 'Main Theme', times: 2, notes: 'G4 G4 G4 D#4:.75 A#4:.25 G4 D#4:.75 A#4:.25 G4:2 D5 D5 D5 D#5:.75 A#4:.25 F#4 D#4:.75 A#4:.25 G4:2' }
           ]
         }
       ];
@@ -3913,6 +3995,14 @@
       window.addEventListener('pointercancel', () => {
         isPointerDown = false;
         if (!sustainMode()) activeVoices.forEach((_, midi) => stopNoteEngine(midi));
+      });
+
+      // Esc leaves a song and goes back to the song list
+      window.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const active = document.querySelector('.screen.active');
+        if (active && active.id === 'screen-sim') document.getElementById('simBackBtn').click();
+        else if (active && active.id === 'screen-piano') document.getElementById('btnBack').click();
       });
 
       // Physical Keyboard Listener
